@@ -24,3 +24,34 @@ document.addEventListener("DOMContentLoaded", () => {
     revealItems.forEach(item => observer.observe(item));
   }
 });
+
+  const rsvpForm = document.querySelector("#rsvp-form");
+  if (rsvpForm) {
+    rsvpForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!rsvpForm.reportValidity()) return;
+
+      const formData = new FormData(rsvpForm);
+      const guestName = String(formData.get("guestName") || "").trim();
+      const guestEmail = String(formData.get("guestEmail") || "").trim();
+      const attendance = String(formData.get("attendance") || "");
+      const guestCount = String(formData.get("guestCount") || "1");
+      const guestMessage = String(formData.get("guestMessage") || "").trim();
+
+      const subject = `Wedding RSVP - ${guestName}`;
+      const body = [
+        "RSVP for Jamil & Khadija",
+        "",
+        `Name: ${guestName}`,
+        `Email: ${guestEmail}`,
+        `Attendance: ${attendance}`,
+        `Number of guests: ${guestCount}`,
+        `Message: ${guestMessage || "No additional message"}`
+      ].join("\\n");
+
+      const mailto = `mailto:maccidokhadija02@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const status = document.querySelector("#rsvp-status");
+      status.textContent = "Opening your email app with your RSVP details. Please send the prepared email to confirm.";
+      window.location.href = mailto;
+    });
+  }
