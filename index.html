@@ -97,12 +97,8 @@
         <form class="rsvp-form" id="rsvp-form">
           <div class="form-trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="form-field">
-            <label for="guest-name">Your full name</label>
+            <label for="guest-name">Your name</label>
             <input id="guest-name" name="guestName" type="text" autocomplete="name" placeholder="Enter your name" required>
-          </div>
-          <div class="form-field">
-            <label for="guest-email">Email address</label>
-            <input id="guest-email" name="guestEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
           <div class="form-field">
             <label for="attendance">Will you be attending?</label>
@@ -111,14 +107,6 @@
               <option value="Joyfully accepts">Joyfully accepts</option>
               <option value="Regretfully declines">Regretfully declines</option>
             </select>
-          </div>
-          <div class="form-field">
-            <label for="guest-count">Number of guests</label>
-            <input id="guest-count" name="guestCount" type="number" min="1" max="20" value="1" required>
-          </div>
-          <div class="form-field form-field-full">
-            <label for="guest-message">A message for the couple <span>(optional)</span></label>
-            <textarea id="guest-message" name="guestMessage" rows="4" placeholder="Share your wishes with Jamil & Khadija"></textarea>
           </div>
           <button class="button rsvp-submit" type="submit">Send RSVP</button>
           <p class="form-note">Your RSVP will be sent securely without opening your email app.</p>
