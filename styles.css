@@ -24,7 +24,9 @@ a { color: inherit; text-decoration: none; }
 .script { margin: 0 0 2px; font: italic 400 clamp(28px, 5vw, 48px)/1 var(--serif); }
 h1 { margin: 0; font: 500 clamp(68px, 13vw, 150px)/.78 var(--serif); letter-spacing: -.045em; }
 h1 span { font-style: italic; font-weight: 400; }
-.hero-rule { width: 80px; height: 1px; margin: 34px auto 22px; background: rgba(255,255,255,.65); }
+.hero-nikah-note { max-width: 680px; margin: 30px auto 0; color: rgba(255,255,255,.94); font: 400 clamp(17px, 2vw, 21px)/1.55 var(--serif); }
+.hero-nikah-signature { margin: 12px 0 0; color: #fff; font: italic 500 21px/1.4 var(--serif); }
+.hero-rule { width: 80px; height: 1px; margin: 28px auto 22px; background: rgba(255,255,255,.65); }
 .date { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 30px; border: 1px solid var(--ink); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; transition: .25s ease; }
 .button:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
@@ -38,8 +40,6 @@ h1 span { font-style: italic; font-weight: 400; }
 .intro { background: var(--paper); }
 .intro h2, .section-heading h2, .rsvp h2 { margin: 0; font: 500 clamp(42px, 6vw, 70px)/.94 var(--serif); letter-spacing: -.025em; }
 .intro h2 { max-width: 700px; margin: auto; }
-.nikah-note { max-width: 620px; margin: 28px auto 0; color: var(--muted); font: 400 18px/1.8 var(--serif); }
-.nikah-signature { margin: 16px 0 0; color: var(--accent); font: italic 500 21px/1.4 var(--serif); }
 .lead { max-width: 620px; margin: 28px auto 0; color: var(--muted); font: 400 17px/1.8 var(--serif); }
 .names { margin: 30px 0 0; font: 500 clamp(46px, 7vw, 80px)/1 var(--serif); }
 .names i { font-weight: 400; }
