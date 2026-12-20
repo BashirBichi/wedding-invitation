@@ -47,31 +47,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const rsvpForm = document.querySelector("#rsvp-form");
   if (rsvpForm) {
-    rsvpForm.addEventListener("submit", (event) => {
+    const submitButton = rsvpForm.querySelector('button[type="submit"]');
+    const status = document.querySelector("#rsvp-status");
+
+    rsvpForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!rsvpForm.reportValidity()) return;
+      if (!rsvpForm.reportValidity() || submitButton.disabled) return;
 
       const formData = new FormData(rsvpForm);
-      const guestName = String(formData.get("guestName") || "").trim();
-      const guestEmail = String(formData.get("guestEmail") || "").trim();
-      const attendance = String(formData.get("attendance") || "");
-      const guestCount = String(formData.get("guestCount") || "1");
-      const guestMessage = String(formData.get("guestMessage") || "").trim();
+      const payload = {
+        guestName: String(formData.get("guestName") || "").trim(),
+        guestEmail: String(formData.get("guestEmail") || "").trim(),
+        attendance: String(formData.get("attendance") || ""),
+        guestCount: Number(formData.get("guestCount") || 1),
+        guestMessage: String(formData.get("guestMessage") || "").trim(),
+        website: String(formData.get("website") || "")
+      };
 
-      const subject = `Wedding RSVP - ${guestName}`;
-      const body = [
-        "RSVP for Jamil & Khadija",
-        "",
-        `Name: ${guestName}`,
-        `Email: ${guestEmail}`,
-        `Attendance: ${attendance}`,
-        `Number of guests: ${guestCount}`,
-        `Message: ${guestMessage || "No additional message"}`
-      ].join("\\n");
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      status.textContent = "Sending your RSVP securely...";
 
-      const mailto = `mailto:maccidokhadija02@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const status = document.querySelector("#rsvp-status");
-      status.textContent = "Opening your email app with your RSVP details. Please send the prepared email to confirm.";
-      window.location.href = mailto;
+      try {
+        const response = await fetch("/api/rsvp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          credentials: "same-origin"
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "We could not send your RSVP. Please try again.");
+        }
+
+        status.textContent = result.message || "Your RSVP has been sent successfully. Thank you!";
+        status.dataset.state = "success";
+        rsvpForm.reset();
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+        status.dataset.state = "error";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send RSVP";
+      }
     });
   }
