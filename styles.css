@@ -89,3 +89,67 @@ footer small { display: block; margin-top: 8px; color: var(--muted); font-size: 
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Slow, cinematic invitation-opening sequence */
+.invitation-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  overflow: hidden;
+  background: #fbf8f2;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+.invitation-reveal.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.reveal-art-wrap {
+  width: min(92vw, 760px);
+  transform: translate3d(0, 16vh, 0) rotate(-2deg) scale(.88);
+  opacity: 0;
+}
+.invitation-reveal.is-active .reveal-art-wrap {
+  animation: envelope-arrive 1.8s cubic-bezier(.18,.72,.22,1) forwards;
+}
+.reveal-art {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 28px rgba(65, 13, 25, .16));
+}
+.reveal-caption {
+  margin: 0;
+  color: #805b4b;
+  font: italic 500 clamp(17px, 2.4vw, 22px)/1.3 var(--serif);
+  letter-spacing: .04em;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.invitation-reveal.is-active .reveal-caption {
+  animation: caption-arrive .8s ease 1.65s forwards;
+}
+@keyframes envelope-arrive {
+  0% { opacity: 0; transform: translate3d(0, 16vh, 0) rotate(-2deg) scale(.88); }
+  65% { opacity: 1; transform: translate3d(0, -1.5vh, 0) rotate(.6deg) scale(1.015); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+}
+@keyframes caption-arrive {
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .invitation-reveal { gap: 8px; padding: 14px; }
+  .reveal-art-wrap { width: min(98vw, 520px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invitation-reveal, .reveal-art-wrap, .reveal-caption { animation: none !important; transition: none !important; }
+  .invitation-reveal.is-active .reveal-art-wrap { opacity: 1; transform: none; }
+  .invitation-reveal.is-active .reveal-caption { opacity: 1; transform: none; }
+}
