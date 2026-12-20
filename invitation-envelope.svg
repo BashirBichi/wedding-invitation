@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+<title id="title">Kamil By Qadr wedding invitation envelope</title>
+<desc id="desc">A deep burgundy envelope opens to reveal a warm ivory invitation card with delicate lace edging.</desc>
+<defs>
+  <linearGradient id="burgundy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9d102d"/><stop offset=".48" stop-color="#76091f"/><stop offset="1" stop-color="#4d0717"/></linearGradient>
+  <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a71936"/><stop offset="1" stop-color="#68091f"/></linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#f1dfc4"/></linearGradient>
+  <pattern id="lace" width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="21" cy="21" r="15" fill="none" stroke="#fff5df" stroke-width="4"/><circle cx="21" cy="21" r="5" fill="none" stroke="#fff5df" stroke-width="2"/><circle cx="21" cy="3" r="2.5" fill="#fff5df"/><circle cx="21" cy="39" r="2.5" fill="#fff5df"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="450" cy="620" rx="340" ry="24" fill="#3d1520" opacity=".14" filter="url(#shadow)"/>
+<g class="envelope-body">
+  <path d="M80 175 L820 175 L875 590 L25 590 Z" fill="url(#burgundy)"/>
+  <path d="M80 175 L450 445 L820 175 L875 590 L25 590 Z" fill="#65091e"/>
+</g>
+<g class="invitation-card">
+  <rect x="155" y="185" width="590" height="405" rx="5" fill="url(#lace)"/>
+  <rect x="183" y="213" width="534" height="350" fill="url(#paper)" stroke="#e4cba7" stroke-width="2"/>
+  <text x="450" y="315" text-anchor="middle" fill="#91694d" font-family="Georgia,serif" font-size="42">Through</text>
+  <text x="450" y="425" text-anchor="middle" fill="#790d27" font-family="Georgia,serif" font-size="112">Love</text>
+  <text x="450" y="478" text-anchor="middle" fill="#91694d" font-family="Georgia,serif" font-size="39">It was completed</text>
+  <path d="M350 505 Q450 530 550 505" fill="none" stroke="#c7a47b" stroke-width="1.5"/>
+  <text x="450" y="540" text-anchor="middle" fill="#9a7658" font-family="Georgia,serif" font-size="17" letter-spacing="4">KAMIL BY QADR</text>
+</g>
+<path d="M25 590 L450 345 L875 590 Z" fill="#810c25"/>
+<path class="envelope-flap" d="M80 175 L450 445 L820 175 Z" fill="url(#flap)" stroke="#5b081a" stroke-width="2"/>
+<path d="M80 175 Q90 290 180 330" fill="none" stroke="#c64a60" stroke-opacity=".35" stroke-width="3"/>
+</svg>
