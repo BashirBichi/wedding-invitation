@@ -1,5 +1,25 @@
 document.addEventListener("DOMContentLoaded", () => {
   const heroImage = document.querySelector(".hero-image");
+  const openInvitation = document.querySelector("#open-invitation");
+  const invitationReveal = document.querySelector("#invitation-reveal");
+
+  if (openInvitation && invitationReveal) {
+    openInvitation.addEventListener("click", () => {
+      if (openInvitation.disabled) return;
+      openInvitation.disabled = true;
+      invitationReveal.setAttribute("aria-hidden", "false");
+      invitationReveal.classList.add("is-active");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealDuration = reducedMotion ? 450 : 3900;
+      window.setTimeout(() => {
+        invitationReveal.classList.remove("is-active");
+        invitationReveal.setAttribute("aria-hidden", "true");
+        document.querySelector("#invitation")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        window.setTimeout(() => { openInvitation.disabled = false; }, 500);
+      }, revealDuration);
+    });
+  }
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (heroImage && !prefersReducedMotion) {
