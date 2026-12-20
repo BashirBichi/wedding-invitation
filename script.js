@@ -57,10 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const formData = new FormData(rsvpForm);
       const payload = {
         guestName: String(formData.get("guestName") || "").trim(),
-        guestEmail: String(formData.get("guestEmail") || "").trim(),
         attendance: String(formData.get("attendance") || ""),
-        guestCount: Number(formData.get("guestCount") || 1),
-        guestMessage: String(formData.get("guestMessage") || "").trim(),
         website: String(formData.get("website") || "")
       };
 
