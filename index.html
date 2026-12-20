@@ -79,12 +79,41 @@
       </div>
     </section>
 
-    <section class="rsvp section">
+    <section class="rsvp section" id="rsvp">
       <div class="section-inner narrow">
         <p class="eyebrow">Celebrate With Us</p>
-        <h2>Your presence means everything.</h2>
-        <p class="lead">We cannot wait to share this special moment with the people who matter most. Kindly confirm your attendance when the RSVP details are available.</p>
-        <a class="button" href="mailto:">RSVP</a>
+        <h2>We would be honoured by your presence.</h2>
+        <p class="lead">Our love story is a beautiful blessing, and it would mean so much to have you share in this special chapter. We would be honoured by your presence as we celebrate our union and begin our forever.</p>
+
+        <form class="rsvp-form" id="rsvp-form">
+          <div class="form-field">
+            <label for="guest-name">Your full name</label>
+            <input id="guest-name" name="guestName" type="text" autocomplete="name" placeholder="Enter your name" required>
+          </div>
+          <div class="form-field">
+            <label for="guest-email">Email address</label>
+            <input id="guest-email" name="guestEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-field">
+            <label for="attendance">Will you be attending?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="" selected disabled>Select your response</option>
+              <option value="Joyfully accepts">Joyfully accepts</option>
+              <option value="Regretfully declines">Regretfully declines</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="guest-count">Number of guests</label>
+            <input id="guest-count" name="guestCount" type="number" min="1" max="20" value="1" required>
+          </div>
+          <div class="form-field form-field-full">
+            <label for="guest-message">A message for the couple <span>(optional)</span></label>
+            <textarea id="guest-message" name="guestMessage" rows="4" placeholder="Share your wishes with Jamil & Khadija"></textarea>
+          </div>
+          <button class="button rsvp-submit" type="submit">Send RSVP</button>
+          <p class="form-note">Your RSVP will open in your email app, addressed to the couple.</p>
+          <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
