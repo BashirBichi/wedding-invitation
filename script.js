@@ -22,6 +22,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Reveal every meaningful text element as it enters the viewport.
+  const motionText = document.querySelectorAll(
+    "h1, h2, h3, p, label, button, blockquote, cite, small, .detail-icon"
+  );
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    document.body.classList.add("motion-ready");
+    const textObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+    motionText.forEach((element, index) => {
+      element.dataset.textMotion = "true";
+      element.style.setProperty("--text-delay", `${Math.min(index % 5, 4) * 75}ms`);
+      textObserver.observe(element);
+    });
+  }
+
   if (heroImage && !prefersReducedMotion) {
     window.addEventListener("scroll", () => {
       const offset = Math.min(window.scrollY * 0.08, 28);
