@@ -32,12 +32,17 @@ module.exports = async function handler(req, res) {
 
   const guestName = cleanString(body.guestName, 120);
   const attendance = cleanString(body.attendance, 40);
+  const shortMessage = cleanString(body.shortMessage, 500);
 
   if (!guestName || guestName.length < 2) {
     return sendJson(res, 400, { error: "Please enter your name." });
   }
   if (!["Joyfully accepts", "Regretfully declines"].includes(attendance)) {
     return sendJson(res, 400, { error: "Please select your attendance response." });
+  }
+
+  if (shortMessage.length < 3) {
+    return sendJson(res, 400, { error: "Please write a short message." });
   }
 
   const apiKey = process.env.BREVO_API_KEY;
@@ -52,6 +57,9 @@ module.exports = async function handler(req, res) {
     "",
     `Guest name: ${guestName}`,
     `Attendance: ${attendance}`,
+    "",
+    "Guest message:",
+    shortMessage,
     "",
     "Jamil & Khadija | Kamil By Qadr"
   ].join("\\n");
