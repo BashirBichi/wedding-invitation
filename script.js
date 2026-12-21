@@ -58,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const payload = {
         guestName: String(formData.get("guestName") || "").trim(),
         attendance: String(formData.get("attendance") || ""),
+        shortMessage: String(formData.get("shortMessage") || "").trim(),
         website: String(formData.get("website") || "")
       };
 
