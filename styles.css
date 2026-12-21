@@ -164,3 +164,80 @@ footer small { display: block; margin-top: 8px; color: var(--muted); font-size: 
   .rsvp-form { grid-template-columns: 1fr; }
   .form-field-full, .rsvp-submit, .form-note, .form-status { grid-column: 1; }
 }
+
+
+/* Wedding typography motion and subtle celebration sparkles */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+}
+body::before {
+  background-image:
+    radial-gradient(circle, rgba(255,226,163,.95) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.9) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(197,155,100,.8) 0 1.5px, transparent 2.5px);
+  background-size: 137px 151px, 191px 173px, 229px 211px;
+  background-position: 10px 20px, 70px 90px, 130px 40px;
+  animation: sparkle-drift 18s linear infinite, sparkle-twinkle 3.8s ease-in-out infinite alternate;
+}
+body::after {
+  background-image:
+    radial-gradient(circle, rgba(255,244,214,.95) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 2px);
+  background-size: 173px 197px, 251px 223px;
+  background-position: 40px 80px, 110px 10px;
+  animation: sparkle-drift-reverse 24s linear infinite, sparkle-twinkle 4.6s ease-in-out infinite alternate-reverse;
+}
+body.motion-ready::before,
+body.motion-ready::after { opacity: .48; }
+[data-text-motion] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: blur(3px);
+  transition:
+    opacity .85s ease,
+    transform .9s cubic-bezier(.2,.72,.2,1),
+    filter .85s ease;
+  transition-delay: var(--text-delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-text-motion].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+.hero [data-text-motion] {
+  transform: translate3d(0, 22px, 0) scale(.985);
+}
+.hero [data-text-motion].is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+@keyframes sparkle-drift {
+  from { transform: translate3d(0, -1%, 0); }
+  to { transform: translate3d(-2%, 2%, 0); }
+}
+@keyframes sparkle-drift-reverse {
+  from { transform: translate3d(1%, 1%, 0); }
+  to { transform: translate3d(3%, -2%, 0); }
+}
+@keyframes sparkle-twinkle {
+  from { opacity: .18; }
+  to { opacity: .62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { display: none; animation: none !important; }
+  [data-text-motion] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+    will-change: auto;
+  }
+}
