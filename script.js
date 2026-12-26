@@ -5,6 +5,70 @@ document.addEventListener("DOMContentLoaded", () => {
   const waxVideo = document.querySelector("#wax-opening-video");
   const waxTrigger = document.querySelector("#wax-seal-trigger");
 
+  // Guided tour: advance through each major invitation section every 3 seconds.
+  // Manual scrolling remains available and resets the countdown from the section reached.
+  const tourSections = Array.from(document.querySelectorAll(
+    "#home, #invitation, .details, #programme, .quote, #rsvp"
+  ));
+  let tourTimer = null;
+  let programmaticScroll = false;
+  let programmaticScrollTimer = null;
+  let activeTourIndex = 0;
+
+  const findCurrentTourIndex = () => {
+    const viewportAnchor = window.scrollY + Math.min(window.innerHeight * 0.35, 260);
+    let current = 0;
+    tourSections.forEach((section, index) => {
+      if (section.offsetTop <= viewportAnchor) current = index;
+    });
+    return current;
+  };
+
+  const stopTourTimer = () => {
+    if (tourTimer !== null) {
+      window.clearTimeout(tourTimer);
+      tourTimer = null;
+    }
+  };
+
+  const scheduleTourStep = () => {
+    stopTourTimer();
+    if (!document.body.classList.contains("invitation-unlocked")) return;
+    if (activeTourIndex >= tourSections.length - 1) return;
+
+    tourTimer = window.setTimeout(() => {
+      activeTourIndex = Math.min(activeTourIndex + 1, tourSections.length - 1);
+      programmaticScroll = true;
+      tourSections[activeTourIndex].scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start"
+      });
+      window.clearTimeout(programmaticScrollTimer);
+      programmaticScrollTimer = window.setTimeout(() => {
+        programmaticScroll = false;
+      }, prefersReducedMotion ? 100 : 1100);
+
+      // Stop at RSVP so guests have time to read and complete the form.
+      if (activeTourIndex < tourSections.length - 1) scheduleTourStep();
+    }, 3000);
+  };
+
+  window.addEventListener("scroll", () => {
+    if (programmaticScroll || !document.body.classList.contains("invitation-unlocked")) return;
+    activeTourIndex = findCurrentTourIndex();
+    scheduleTourStep();
+  }, { passive: true });
+
+  window.addEventListener("wheel", () => {
+    if (programmaticScroll) return;
+    stopTourTimer();
+  }, { passive: true });
+
+  window.addEventListener("touchstart", () => {
+    if (programmaticScroll) return;
+    stopTourTimer();
+  }, { passive: true });
+
   if (waxOpening && waxVideo && waxTrigger) {
     // Keep the invitation hidden until the guest deliberately breaks the seal.
     document.body.classList.add("invitation-locked");
@@ -26,6 +90,8 @@ document.addEventListener("DOMContentLoaded", () => {
           document.querySelector("#home")?.scrollIntoView({
             behavior: prefersReducedMotion ? "auto" : "smooth"
           });
+          activeTourIndex = 0;
+          scheduleTourStep();
         }, prefersReducedMotion ? 0 : 1100);
       }, { once: true });
       waxVideo.addEventListener("error", () => {
