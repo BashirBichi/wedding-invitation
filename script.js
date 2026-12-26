@@ -1,26 +1,35 @@
 document.addEventListener("DOMContentLoaded", () => {
   const heroImage = document.querySelector(".hero-image");
-  const openInvitation = document.querySelector("#open-invitation");
-  const invitationReveal = document.querySelector("#invitation-reveal");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const waxOpening = document.querySelector("#wax-opening");
+  const waxVideo = document.querySelector("#wax-opening-video");
+  const waxTrigger = document.querySelector("#wax-seal-trigger");
 
-  if (openInvitation && invitationReveal) {
-    openInvitation.addEventListener("click", () => {
-      if (openInvitation.disabled) return;
-      openInvitation.disabled = true;
-      invitationReveal.setAttribute("aria-hidden", "false");
-      invitationReveal.classList.add("is-active");
+  if (waxOpening && waxVideo && waxTrigger) {
+    // Keep the invitation hidden until the guest deliberately breaks the seal.
+    document.body.classList.add("invitation-locked");
+    waxVideo.pause();
+    waxVideo.currentTime = 0;
 
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const revealDuration = reducedMotion ? 450 : 3900;
-      window.setTimeout(() => {
-        invitationReveal.classList.remove("is-active");
-        invitationReveal.setAttribute("aria-hidden", "true");
-        document.querySelector("#invitation")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-        window.setTimeout(() => { openInvitation.disabled = false; }, 500);
-      }, revealDuration);
+    waxTrigger.addEventListener("click", async () => {
+      if (waxTrigger.disabled) return;
+      waxTrigger.disabled = true;
+      waxOpening.classList.add("is-opening");
+      waxVideo.currentTime = 0;
+      try {
+        await waxVideo.play();
+        waxVideo.addEventListener("ended", () => {
+          document.body.classList.add("invitation-unlocked");
+          waxOpening.remove();
+          document.querySelector("#home")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }, { once: true });
+      } catch (error) {
+        // If video playback is blocked or the file fails, unlock the page gracefully.
+        document.body.classList.add("invitation-unlocked");
+        waxOpening.remove();
+      }
     });
   }
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Reveal every meaningful text element as it enters the viewport.
   const motionText = document.querySelectorAll(
