@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f2ea">
+  <meta name="theme-color" content="#5b101b">
   <meta name="description" content="The wedding invitation of Jamil & Khadija.">
   <title>Jamil & Khadija | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,18 @@
 <body>
   <div class="noise" aria-hidden="true"></div>
 
-  <div class="invitation-reveal" id="invitation-reveal" aria-hidden="true">
-    <div class="reveal-art-wrap">
-      <img class="reveal-art" src="./invitation-envelope.svg" alt="A burgundy envelope opening to reveal a cream wedding invitation">
-    </div>
-    <p class="reveal-caption">A celebration written by destiny</p>
-  </div>
+  <section class="wax-opening" id="wax-opening" aria-label="Sealed wedding invitation">
+    <video class="wax-opening-video" id="wax-opening-video" playsinline preload="auto" poster="./IMG-20261117-WA0030.jpg">
+      <source src="./VID-20261222-WA0032.mp4" type="video/mp4">
+    </video>
+    <div class="wax-opening-shade" aria-hidden="true"></div>
+    <button class="wax-seal-trigger" id="wax-seal-trigger" type="button" aria-label="Break the wax seal and open the wedding invitation">
+      <span class="wax-seal-hint">Tap the wax seal to open</span>
+    </button>
+    <p class="wax-opening-caption">A celebration written by destiny</p>
+  </section>
 
-  <main>
+  <main id="wedding-content" class="wedding-content-locked">
     <section class="hero" id="home">
       <div class="hero-image" aria-hidden="true"></div>
       <div class="hero-overlay"></div>
@@ -33,9 +37,7 @@
         <p class="hero-nikah-signature">With love, Kamil By Qadr.</p>
         <div class="hero-rule"></div>
         <p class="date">A day to remember. A love to celebrate.</p>
-        <button class="button button-light" id="open-invitation" type="button">Open Invitation</button>
-      </div>
-      <div class="scroll-cue"><span></span> Scroll to discover</div>
+        </div>
     </section>
 
     <section class="intro section" id="invitation">
