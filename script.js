@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     waxVideo.pause();
     waxVideo.currentTime = 0;
 
-    waxTrigger.addEventListener("click", async () => {
+    const startInvitationOpening = async () => {
       if (waxTrigger.disabled) return;
       waxTrigger.disabled = true;
       waxOpening.classList.add("is-opening");
@@ -109,6 +109,27 @@ document.addEventListener("DOMContentLoaded", () => {
         const hint = waxOpening.querySelector(".wax-seal-hint");
         if (hint) hint.textContent = "Tap the wax seal to play the invitation";
       }
+    };
+
+    waxTrigger.addEventListener("click", startInvitationOpening);
+
+    // Backup hit-testing uses the actual rendered video frame, not viewport guesses.
+    // The wax seal is centered horizontally and sits at about 45% of the source frame.
+    waxOpening.addEventListener("click", (event) => {
+      if (event.target === waxTrigger || waxTrigger.disabled) return;
+      const frame = waxVideo.getBoundingClientRect();
+      const sourceWidth = waxVideo.videoWidth || frame.width;
+      const sourceHeight = waxVideo.videoHeight || frame.height;
+      const scale = Math.min(frame.width / sourceWidth, frame.height / sourceHeight);
+      const renderedWidth = sourceWidth * scale;
+      const renderedHeight = sourceHeight * scale;
+      const left = frame.left + (frame.width - renderedWidth) / 2;
+      const top = frame.top + (frame.height - renderedHeight) / 2;
+      const sealX = left + renderedWidth * 0.5;
+      const sealY = top + renderedHeight * 0.455;
+      const hitRadius = Math.max(64, Math.min(118, renderedWidth * 0.18));
+      const distance = Math.hypot(event.clientX - sealX, event.clientY - sealY);
+      if (distance <= hitRadius) startInvitationOpening();
     });
   }
 
