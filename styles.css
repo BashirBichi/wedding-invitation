@@ -344,11 +344,11 @@ footer small { color: #ddc8b8; }
 }
 .wax-seal-trigger {
   position: absolute;
-  z-index: 2;
+  z-index: 9999;
   left: 50%;
-  /* The seal sits slightly above the video frame's vertical midpoint. */
-  top: 45%;
-  width: clamp(150px, 28vw, 210px);
+  /* Broad invisible target over the wax seal on phones and desktop. */
+  top: 45.5%;
+  width: clamp(180px, 36vw, 250px);
   aspect-ratio: 1;
   height: auto;
   transform: translate(-50%, -50%);
@@ -356,6 +356,8 @@ footer small { color: #ddc8b8; }
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 .wax-seal-trigger::before {
@@ -406,7 +408,7 @@ body.invitation-unlocked .wedding-content-locked { visibility: visible; }
 }
 @media (max-width: 600px) {
   .wax-opening-video { object-fit: contain; }
-  .wax-seal-trigger { width: min(29vw, 200px); height: auto; }
+  .wax-seal-trigger { width: min(38vw, 240px); height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wax-seal-trigger::before { animation: none; }
