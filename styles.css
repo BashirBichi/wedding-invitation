@@ -346,9 +346,11 @@ footer small { color: #ddc8b8; }
   position: absolute;
   z-index: 2;
   left: 50%;
-  top: 50%;
-  width: clamp(76px, 14vw, 150px);
-  height: clamp(76px, 14vw, 150px);
+  /* The seal sits slightly above the video frame's vertical midpoint. */
+  top: 45%;
+  width: clamp(150px, 28vw, 210px);
+  aspect-ratio: 1;
+  height: auto;
   transform: translate(-50%, -50%);
   border: 0;
   border-radius: 50%;
@@ -404,7 +406,7 @@ body.invitation-unlocked .wedding-content-locked { visibility: visible; }
 }
 @media (max-width: 600px) {
   .wax-opening-video { object-fit: contain; }
-  .wax-seal-trigger { width: 92px; height: 92px; }
+  .wax-seal-trigger { width: min(29vw, 200px); height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wax-seal-trigger::before { animation: none; }
