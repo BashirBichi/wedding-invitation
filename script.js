@@ -16,13 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
       waxTrigger.disabled = true;
       waxOpening.classList.add("is-opening");
       waxVideo.currentTime = 0;
+      waxVideo.addEventListener("ended", () => {
+        document.body.classList.add("invitation-unlocked");
+        waxOpening.remove();
+        document.querySelector("#home")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      }, { once: true });
       try {
         await waxVideo.play();
-        waxVideo.addEventListener("ended", () => {
-          document.body.classList.add("invitation-unlocked");
-          waxOpening.remove();
-          document.querySelector("#home")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-        }, { once: true });
       } catch (error) {
         // If video playback is blocked or the file fails, unlock the page gracefully.
         document.body.classList.add("invitation-unlocked");
