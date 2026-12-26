@@ -16,17 +16,32 @@ document.addEventListener("DOMContentLoaded", () => {
       waxTrigger.disabled = true;
       waxOpening.classList.add("is-opening");
       waxVideo.currentTime = 0;
+      waxVideo.muted = true;
+      waxVideo.playsInline = true;
       waxVideo.addEventListener("ended", () => {
+        waxOpening.classList.add("is-complete");
         document.body.classList.add("invitation-unlocked");
-        waxOpening.remove();
-        document.querySelector("#home")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        window.setTimeout(() => {
+          waxOpening.remove();
+          document.querySelector("#home")?.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+          });
+        }, prefersReducedMotion ? 0 : 1100);
+      }, { once: true });
+      waxVideo.addEventListener("error", () => {
+        waxTrigger.disabled = false;
+        waxOpening.classList.remove("is-opening");
+        waxOpening.classList.add("video-error");
+        const hint = waxOpening.querySelector(".wax-seal-hint");
+        if (hint) hint.textContent = "Video could not load. Tap to try again.";
       }, { once: true });
       try {
         await waxVideo.play();
       } catch (error) {
-        // If video playback is blocked or the file fails, unlock the page gracefully.
-        document.body.classList.add("invitation-unlocked");
-        waxOpening.remove();
+        waxTrigger.disabled = false;
+        waxOpening.classList.remove("is-opening");
+        const hint = waxOpening.querySelector(".wax-seal-hint");
+        if (hint) hint.textContent = "Tap the wax seal to play the invitation";
       }
     });
   }
